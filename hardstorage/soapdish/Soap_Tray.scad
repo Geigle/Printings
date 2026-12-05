@@ -63,7 +63,7 @@ module keyjoint()
 {
 	translate([4, 0, 0]) {
 		rotate([0, -90, 0]) {
-			linear_extrude(height = 4, center = false, convexity = 1, twist = 0, scale = 1.0, slices = 10, segments = 0, $fn = 16) {
+			linear_extrude(height = 4, center = false, convexity = 1, twist = 0, scale = 1.0, slices = 10, $fn = 16) {
 				polygon([[0, 0], [0, 3], [5, 2], [5, 1]]);
 			}
 		}
@@ -157,12 +157,27 @@ module SoapPuckTray(
 )
 	TRAY(key = true, keyhole = true, w_mm = w_mm, h_mm = h_mm, d_mm = d_mm, rad_mm = rad_mm, density = density);
 
+module KEYJOINT_TEST()
+{
+    difference()
+    {
+        END_TRAY();
+        translate([10,0,0]) cube([100,80,30]);
+    }
+    difference()
+    {
+        translate([-70,0,0]) START_TRAY();
+        translate([-70,0,0]) cube([85,80,30]);
+    }
+}
+
 $fn = 90;
 
 // Default output: a single rectangular tray
 // SINGLE_TRAY();
 // Uncomment one of the following to preview other variants:
 // START_TRAY();
-MID_TRAY();
-// END_TRAY();
+// MID_TRAY();
+END_TRAY();
 // SoapPuckTray();
+// KEYJOINT_TEST();
