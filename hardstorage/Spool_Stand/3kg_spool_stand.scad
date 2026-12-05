@@ -7,9 +7,9 @@ SPOOL_FREE_ROLL_HEIGHT_STD = 7;//"7 inches"
 SPOOL_WIDTH_MM = 25.4 * SPOOL_WIDTH_STD;
 SPOOL_FREE_ROLL_HEIGHT_MM = 25.4 * SPOOL_FREE_ROLL_HEIGHT_STD;
 
-BASE_Y = 200;
-BASE_X = SPOOL_WIDTH_MM + 12;
 BASE_Z = 10;
+BASE_Y = 200;
+BASE_X = SPOOL_WIDTH_MM + 4*BASE_Z;
 
 ARCH_Z = SPOOL_FREE_ROLL_HEIGHT_MM;
 
@@ -96,9 +96,10 @@ translate([BASE_X,0,-4])
 }
 
 // printable calls
-arch_primitive();
-//reel_span_refined();
+//arch_primitive();
+reel_span_refined();
 
+// STAGED ASSEMBLY - Possibly printable with supports.
 //base_frame();
 //ArchFrame_Staging();
 //translate([BASE_X-BASE_Z,0,0]) ArchFrame_Staging();
