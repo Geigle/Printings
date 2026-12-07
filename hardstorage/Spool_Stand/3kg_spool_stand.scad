@@ -77,27 +77,49 @@ translate([BASE_X,0,0])
 }
 }
 
-module reel_span_refined()
+module basic_span_block()
 {
+
 SPAN_POINTS = [[0,0],[BASE_X+2*BASE_Z,0],[BASE_X+2*BASE_Z, 4*BASE_Z],[0,4*BASE_Z]];
-difference()
-{
 translate([0,BASE_Z,0])
         linear_extrude(height=BASE_Z)
             offset(r=4)
                 polygon(SPAN_POINTS);
-translate([BASE_Z,0,-4])
+}
+
+module stand_slot()
+{
     scale([1.1, 1.1, 1.1]) 
         cube([BASE_Z,2*BASE_Z,2*BASE_Z+4]);
-translate([BASE_X,0,-4])
-    scale([1.1, 1.1, 1.1]) 
-        cube([BASE_Z,2*BASE_Z,2*BASE_Z+4]);
+}
+
+module reel_span_refined()
+{
+difference()
+{
+basic_span_block();
+translate([BASE_Z,0,-4]) stand_slot();
+translate([BASE_X,0,-4]) stand_slot();
+translate([BASE_X/2+BASE_Z, -4*BASE_Z, 0]) cylinder(BASE_Z, BASE_X/2, BASE_X/2);
+}
+}
+
+module reel_cap()
+{
+translate([0,0,-BASE_Z])
+rotate([90,0,90])
+difference()
+{
+cylinder(BASE_X, 2*BASE_Z, 2*BASE_Z);
+translate([-2*BASE_Z, -3*BASE_Z, 0]) cube([4*BASE_Z, 4*BASE_Z, BASE_X]);
+translate([-.5*BASE_Z, BASE_Z/2, 0]) scale([1.1, 1.1, 1.1]) cube([BASE_Z, BASE_Z, BASE_X]);
 }
 }
 
 // printable calls
 //arch_primitive();
-reel_span_refined();
+//reel_span_refined();
+/*translate([BASE_Z,4*BASE_Z,BASE_Z/2]) rotate([0,90,0])*/ reel_cap();
 
 // STAGED ASSEMBLY - Possibly printable with supports.
 //base_frame();
