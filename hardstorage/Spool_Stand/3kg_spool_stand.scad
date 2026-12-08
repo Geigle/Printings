@@ -10,7 +10,6 @@ SPOOL_FREE_ROLL_HEIGHT_MM = 25.4 * SPOOL_FREE_ROLL_HEIGHT_STD;
 BASE_Z = 10;
 BASE_Y = 200;
 BASE_X = SPOOL_WIDTH_MM + 4*BASE_Z;
-
 ARCH_Z = SPOOL_FREE_ROLL_HEIGHT_MM;
 
 module base_frame()
@@ -119,11 +118,15 @@ translate([-.5*BASE_Z, BASE_Z/2, 0]) scale([1.1, 1.1, 1.1]) cube([BASE_Z, BASE_Z
 // printable calls
 //arch_primitive();
 //reel_span_refined();
-/*translate([BASE_Z,4*BASE_Z,BASE_Z/2]) rotate([0,90,0])*/ reel_cap();
+// reel_cap();
 
 // STAGED ASSEMBLY - Possibly printable with supports.
-//base_frame();
-//ArchFrame_Staging();
-//translate([BASE_X-BASE_Z,0,0]) ArchFrame_Staging();
-//translate([-BASE_Z,BASE_Y/2+BASE_Z/2,ARCH_Z-2*BASE_Z]) rotate([90,0,0]) reel_span_refined();
+ArchFrame_Staging();
+translate([BASE_X-BASE_Z,0,0]) 
+    ArchFrame_Staging();
+translate([-BASE_Z,BASE_Y/2+BASE_Z/2,ARCH_Z-2*BASE_Z]) 
+    rotate([90,0,0]) 
+        reel_span_refined();
+translate([0,99.5,ARCH_Z+28.5]) reel_cap();
+
 
